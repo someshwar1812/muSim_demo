@@ -1,4 +1,4 @@
-﻿// Quaternions follow the MuJoCo scalar-first convention.
+// Quaternions follow the MuJoCo scalar-first convention.
 const add=(a,b)=>a.map((v,i)=>v+b[i]);
 const sub=(a,b)=>a.map((v,i)=>v-b[i]);
 const scale=(a,k)=>a.map(v=>v*k);
@@ -112,7 +112,7 @@ class ArmView{
     const eye=[Math.sin(yaw)*Math.cos(pitch),-Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)];
     const right=[Math.cos(yaw),Math.sin(yaw),0],up=cross(eye,right);
     for(const [name,value] of Object.entries({eye,right,up,center:camera.center}))gl.uniform3fv(u[name],value);
-    const visible=camera.span*Math.max(1,h/w);
+    const visible=camera.span*Math.max(1,h/w)/(camera.zoom||1);
     gl.uniform2f(u.zoom,2*h/w/visible,2/visible);
     gl.uniform1f(u.mirror,this.mirror?-1:1);
     const paint=(buffer,count,q,p,color,mode=gl.TRIANGLES)=>{

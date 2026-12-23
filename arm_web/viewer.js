@@ -1,4 +1,4 @@
-﻿const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
 const presets={
   full:{name:'Flexion synergy',goal:[-42,-25,16,98,-45,5,0],text:'The affected example combines shoulder abduction and external rotation with elbow flexion and forearm supination.'},
   shoulder:{name:'Shoulder–elbow coupling',goal:[-42,-8,10,90,0,0,0],text:'This simplified example pairs shoulder abduction with elbow flexion so you can inspect the two joint readings together.'},
@@ -101,6 +101,16 @@ function toggle(){
   if(state.playing&&state.time>=state.duration)state.time=0;
   state.last=null;render();if(state.playing)animation=requestAnimationFrame(tick);
 }
+// Facing the subject, their right arm appears on the viewer's left.
+let affectedFirst=false;
+function orderPanels(firstAffected){
+  affectedFirst=firstAffected;
+  const first=firstAffected?1:0, second=1-first;
+  $('panes').append($('panel'+first),$('panel'+second));
+  const header=$('column0').parentElement;
+  header.append($('column'+first),$('column'+second));
+  for(const cells of state.rows)cells[0].parentElement.append(cells[first],cells[second]);
+}
 function init(){
   state.panes=[new ArmView($('canvas0'),false),new ArmView($('canvas1'),true)];
   for(const name of MODEL.joints){
@@ -109,7 +119,7 @@ function init(){
   }
   for(const [name,angles] of Object.entries(cameras)){
     const button=document.createElement('button');button.textContent=name;button.setAttribute('aria-pressed',name==='Front');
-    button.onclick=()=>{state.view=name;[state.camera.yaw,state.camera.pitch]=angles;
+    button.onclick=()=>{if(name==='Front'||name==='Back')orderPanels(name==='Back');state.view=name;[state.camera.yaw,state.camera.pitch]=angles;
       for(const b of $('views').children)b.setAttribute('aria-pressed',b===button);
       document.querySelectorAll('canvas').forEach(c=>{c.style.touchAction=name==='Orbit'?'none':'pan-y';c.style.cursor=name==='Orbit'?'grab':'default';});
       render();
@@ -134,6 +144,12 @@ function init(){
       pointer=[e.clientX,e.clientY];render();}};
     canvas.onlostpointercapture=()=>pointer=null;
   }
+  $('swap').onclick=()=>orderPanels(!affectedFirst);
+  $('zoom').oninput=e=>{
+    state.camera.zoom=Number(e.target.value);
+    $('zoomText').textContent=state.camera.zoom.toFixed(2)+'\u00d7';
+    render();
+  };
   $('preset').onchange=e=>loadPreset(e.target.value);
   $('play').onclick=toggle;$('reset').onclick=()=>{state.time=0;state.playing=false;render();};
   $('time').oninput=e=>{state.time=Number(e.target.value);state.last=null;render();};
