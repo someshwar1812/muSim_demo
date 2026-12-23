@@ -1,0 +1,21 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>muSim · Arm comparison</title><link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="anatomy.js"></script><script defer src="viewer.js"></script></head>
+<body><header><div class="shell mast"><b class="brand"><span>μ</span> muSim</b><span class="product">Movement viewer</span></div></header>
+<main class="shell"><div class="heading"><div><h1>Arm comparison</h1><p>Compare a healthy reference and an affected arm at the same moment.</p></div>
+<label class="field">Movement preset<select id="preset"><option value="full">Flexion synergy</option><option value="shoulder">Shoulder–elbow coupling</option><option value="forearm">Elbow–forearm coupling</option><option value="custom" hidden>Custom recordings</option></select></label></div>
+<section class="workbench" aria-label="Arm comparison viewer"><div class="tools"><div id="views" aria-label="Camera view"></div>
+<div class="layers"><label class="check"><input id="muscles" type="checkbox" checked>Muscle routes</label>
+<label class="check"><input id="trail" type="checkbox">Wrist path</label></div></div>
+<div class="panes">
+<article><div class="panehead"><div><h2><i class="dot ref"></i>Healthy reference</h2><small id="source0"></small></div><button class="upload" id="load0">Load CSV</button><input hidden type="file" id="file0" accept=".csv,text/csv"></div><canvas id="canvas0" aria-label="Healthy right arm in 3D"></canvas><span class="side">Right arm</span></article>
+<article><div class="panehead"><div><h2><i class="dot aff"></i>Affected arm</h2><small id="source1"></small></div><button class="upload" id="load1">Load CSV</button><input hidden type="file" id="file1" accept=".csv,text/csv"></div><canvas id="canvas1" aria-label="Affected left arm in 3D"></canvas><span class="side">Left arm</span></article>
+</div>
+<div class="transport"><button class="primary" id="play">▶ Play</button><button id="reset">Restart</button><input aria-label="Playback position" id="time" type="range" min="0" max="5" step="any"><output id="clock"></output>
+<select id="speed" aria-label="Playback speed"><option>0.5×</option><option selected>1×</option><option>2×</option></select></div></section>
+<p role="status" id="status"></p><div class="details"><section><h2>Joint readings</h2><table><thead><tr><th>Joint</th><th>Healthy</th><th>Affected</th></tr></thead><tbody id="readings"></tbody></table></section>
+<section><h2 id="patternTitle">Flexion synergy</h2><p id="patternText"></p><p class="note">Preset angles are synthetic. The mirrored muSim primate limb has seven joint channels and a rigid hand.</p>
+<a href="https://www.gu.se/sites/default/files/2024-01/FM-UE%20eng%2024-01-17%20PROTOCOL.pdf" target="_blank" rel="noreferrer">Movement pattern reference ↗</a>
+<details><summary>Use your own readings</summary><p>Load one CSV per arm. Include increasing <code>time_s</code> values and one or more joint columns in degrees. Both files play from their first sample until the shorter one ends. Missing joints stay at zero and show a dash. Files stay in your browser.</p><a href="example.csv" download>Download CSV example</a></details></section></div>
+</main></body></html>

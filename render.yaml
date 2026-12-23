@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: musim-arm-comparison
+    runtime: static
+    buildCommand: python3 build_arm_web.py
+    staticPublishPath: ./arm_web
